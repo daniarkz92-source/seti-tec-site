@@ -1,0 +1,13 @@
+{
+  "name": "seti-tec-site",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "4.177.0" },
+  "cloudflare": {
+    "bindings": {
+      "ADMIN_LOGIN": { "description": "Логин для входа в админку. Придумайте сами." },
+      "ADMIN_PASSWORD": { "description": "Пароль для входа в админку, не короче 10 символов. Придумайте новый, который нигде больше не используете." }
+    }
+  }
+}
