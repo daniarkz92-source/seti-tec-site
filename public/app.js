@@ -34,7 +34,7 @@ const pack=k=>k=='all'?R:k=='land'?LAND:R.filter(r=>r.d==k),num=(k,s,n,h)=>n?`<b
 const kpi=(k,first='всего задач')=>{const w=pack(k);return`<div class="kpi">${[['',first],['d','выполнено'],['o','просрочено'],['w','в работе'],['p','в графике']].map(([s,t])=>{const c=s?n(w,r=>state(r)==s):w.length;return num(k,s,c,`<span class="big">${c}</span><span${c?' class="un"':''}>${t}</span>`)}).join('')}</div>`};
 const docs=r=>edit&&FL[r.i]?`<small>${FL[r.i].map(f=>`<a class="doc" href="api/file?id=${f.id}" target="_blank" rel="noopener">${X(f.name)}</a>`).join('<br>')}</small>`:'';
 function list(k,s){const w=pack(k).filter(r=>!s||state(r)==s),nm=k=='all'?'Все проекты':k=='land'?'Земельные вопросы':P[k].name;$('lt').textContent=(s?SN[s]:'Все задачи')+': '+w.length;
- $('lb').innerHTML=`<p class="sub">${X(nm)}, на ${F(U.C)}</p><table class="tb stack"><thead><tr><th>№</th><th>Задача</th><th>Начало</th><th>Завершение</th><th>${s=='o'?'Просрочка':'Статус'}</th></tr></thead><tbody>${w.map((r,j)=>(k=='all'&&r.d!=w[j-1]?.d?`<tr class="q"><td colspan="5">${X(P[r.d].name)}</td></tr>`:'')+`<tr><td data-l="№" class="n">${X(r.n)}</td><td data-l="Задача">${X(r.t)}<small>${GN[r.g]}</small>${docs(r)}</td><td data-l="Начало" class="n">${F(r.s)||'не задано'}</td><td data-l="Завершение" class="n">${F(r.e)||'не задано'}</td><td data-l="${s=='o'?'Просрочка':'Статус'}">${s=='o'?`<span class="late">${pl(dev(r,U.C),'день','дня','дней')}</span>`:tag(r.st)+(r.a&&done(r)?`<small>${F(r.a)}</small>`:'')}</td></tr>`).join('')}</tbody></table>`;$('ld').showModal();$('ld').scrollTop=0}
+ $('lb').innerHTML=`<p class="sub">${X(nm)}, на ${F(U.C)}</p><table class="tb stack"><thead><tr><th>№</th><th>Задача</th><th>Начало</th><th>Завершение</th><th>${s=='o'?'Просрочка':'Статус'}</th></tr></thead><tbody>${w.map((r,j)=>(k=='all'&&r.d!=w[j-1]?.d?`<tr class="q"><td colspan="5">${X(P[r.d].name)}</td></tr>`:'')+`<tr><td data-l="№" class="n">${X(r.n)}</td><td data-l="Задача">${X(r.t)}<small>${GN[r.g]}</small>${docs(r)}</td><td data-l="Начало" class="n">${F(r.s)||'не задано'}</td><td data-l="Завершение" class="n">${F(r.e)||'не задано'}</td><td data-l="${s=='o'?'Просрочка':'Статус'}">${s=='o'?`<span class="late">${pl(dev(r,U.C),'день','дня','дней')}</span>`:tag(r.st)+(r.a&&done(r)?`<small>${F(r.a)}</small>`:'')}</td></tr>`).join('')}</tbody></table>`;pop($('ld'));$('ld').scrollTop=0}
 const fin=i=>['Окончание',P[i].e];
 const opt=(a,v)=>a.map(([k,t])=>`<option value="${X(k)}"${String(k)===String(v)?' selected':''}>${X(t)}</option>`).join('');
 const sel=(id,lab,a,v)=>`<label for="${id}">${lab}<select id="${id}" data-u="${id.slice(2)}">${opt(a,v)}</select></label>`;
@@ -141,7 +141,21 @@ function view(){const i=pi();$('app').innerHTML=page=='home'?home():page=='summa
  document.querySelectorAll('nav a:not(.lk)').forEach(a=>a.hash=='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));fill()}
 const fill=()=>{fillRep();fillAdm()};
 const refresh=()=>{const id=document.activeElement?.id,p=document.activeElement?.selectionStart,op=[...document.querySelectorAll('details')].map(d=>d.open);view();document.querySelectorAll('details').forEach((d,k)=>{if(op[k]!=null)d.open=op[k]});if(id&&$(id)&&!$('dlg').open){$(id).focus({preventScroll:true});try{if(p!=null)$(id).setSelectionRange(p,p)}catch{}}};
-function route(){const h=location.hash.slice(1);page=HS.includes(h)&&!(noServer&&h=='admin')?h:'home';view();scrollTo(0,0);save()}
+/* Кнопка «назад»: запоминаем место на странице, раздел проекта и открытое окно */
+history.scrollRestoration='manual';
+let mt=0,quiet=false;
+const mark=()=>{clearTimeout(mt);if(!document.querySelector('dialog[open]'))history.replaceState({...history.state,y:Math.round(scrollY),op:[...document.querySelectorAll('main details')].map(d=>d.open)},'')};
+const back=()=>{clearTimeout(mt);const h=history.state;if(h?.op)document.querySelectorAll('main details').forEach((d,k)=>{if(h.op[k]!=null)d.open=h.op[k]});scrollTo({top:h?.y||0,behavior:'instant'})};
+const jump=el=>{mark();const h={sec:1};history.state?.sec?history.replaceState(h,''):history.pushState(h,'');el.scrollIntoView();mark()};
+const snap=d=>[...d.querySelectorAll('input,select,textarea')].map(e=>e.value).join('\n');
+const pop=d=>{if(d.open)return;mark();history.pushState({dlg:1},'');d.showModal();d.was=snap(d)};
+/* Несохранённые изменения кнопка «назад» не выбрасывает */
+const held=d=>{if(snap(d)===d.was)return false;d.querySelector('[role=alert]').textContent='Есть несохранённые изменения. Нажмите «Сохранить» или «Отмена».';return true};
+document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('cancel',e=>{if(e.target==d&&held(d))e.preventDefault()});d.addEventListener('close',()=>{if(history.state?.dlg){quiet=true;history.back()}})});
+addEventListener('scroll',()=>{clearTimeout(mt);mt=setTimeout(mark,200)},{passive:true});
+document.addEventListener('click',mark,true);
+addEventListener('popstate',()=>{clearTimeout(mt);if(quiet){quiet=false;return}const d=document.querySelector('dialog[open]');if(d){if(held(d))history.pushState({dlg:1},'');else d.close();return}if((location.hash.slice(1)||'home')==page)back()});
+function route(){const h=location.hash.slice(1);page=HS.includes(h)&&!(noServer&&h=='admin')?h:'home';view();back();save()}
 const form=()=>Object.fromEntries(FK.map(k=>[k,k=='d'?+$('e-d').value:$('e-'+k).value.trim()]));
 const save=()=>{};
 
@@ -152,9 +166,9 @@ const past=id=>{const h=(E[id]?.h||[]).slice().reverse();$('hs').innerHTML=h.len
 async function send(id,fs){let n=0;for(const f of fs){$('fs').textContent=`Загружаю ${++n} из ${fs.length}: ${f.name}`;if(f.size>26214400)throw{code:'size',f:f.name};if(!/\.pdf$/i.test(f.name))throw{code:'pdf',f:f.name};let r;try{r=await fetch('api/file?task='+id+'&name='+encodeURIComponent(f.name),{method:'POST',headers:{'content-type':'application/pdf'},body:f})}catch{throw{code:'net',f:f.name}}if(!r.ok)throw{code:(await r.json().catch(()=>null))?.error,f:f.name}}}
 const fresh=async()=>{rev='';await load();if(cur?.id){box();past(cur.id)}};
 function open(id,dr,d){const r=all().find(r=>r.i==id)||{t:'',d:d??(+U.ap||0),g:U.ag||'i',n:'',st:'В плане',s:'',e:'',a:'',o:'',p:'',k:''};cur={id};$('dt').textContent=id?'Изменить задачу':'Новая задача';$('e-d').innerHTML=opt(P.map((p,i)=>[i,p.name]),r.d);FK.forEach(k=>$('e-'+k).value=r[k]??'');cur.was=dr?.was||form();if(dr)FK.forEach(k=>$('e-'+k).value=dr.v[k]);$('er').textContent='';$('dl').hidden=!id;$('dl').textContent='Удалить задачу';
- past(id);box();$('e-f').value='';$('fs').textContent=id?'':'Файлы загрузятся вместе с сохранением задачи.';if(!$('dlg').open)$('dlg').showModal();if(phone.matches){$('dt').tabIndex=-1;$('dt').focus();$('dlg').scrollTop=0}}
+ past(id);box();$('e-f').value='';$('fs').textContent=id?'':'Файлы загрузятся вместе с сохранением задачи.';pop($('dlg'));if(phone.matches){$('dt').tabIndex=-1;$('dt').focus();$('dlg').scrollTop=0}}
 let en='';
-function entry(id){en=id;const x=NOTE.find(x=>x.i==id)||{d:Math.max(pi(),0),c:'fa',t:'',s:now()};$('rt').textContent=id?'Изменить запись':'Новая запись в отчёт';$('r-d').innerHTML=opt(P.map((p,i)=>[i,p.name]),x.d);$('r-c').value=x.c;$('r-t').value=x.t;$('r-s').value=x.s;$('re').textContent='';$('rx').hidden=!id;$('rx').textContent='Удалить запись';$('rd').showModal()}
+function entry(id){en=id;const x=NOTE.find(x=>x.i==id)||{d:Math.max(pi(),0),c:'fa',t:'',s:now()};$('rt').textContent=id?'Изменить запись':'Новая запись в отчёт';$('r-d').innerHTML=opt(P.map((p,i)=>[i,p.name]),x.d);$('r-c').value=x.c;$('r-t').value=x.t;$('r-s').value=x.s;$('re').textContent='';$('rx').hidden=!id;$('rx').textContent='Удалить запись';pop($('rd'))}
 $('rc').onclick=()=>$('rd').close();
 $('rx').onclick=e=>{if(e.target.textContent!='Точно удалить?')return e.target.textContent='Точно удалить?';busy(e.target,async()=>{await put(en,{},{del:true});$('rd').close()},$('re'))};
 $('rf').addEventListener('submit',e=>{e.preventDefault();const v={d:+$('r-d').value,c:$('r-c').value,t:$('r-t').value.trim(),s:$('r-s').value};if(!v.t)return $('re').textContent='Введите текст.';busy($('rv'),async()=>{await put(en||(en='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),{},v);$('rd').close()},$('re'))});
@@ -177,7 +191,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-e],[data-p
  if(b.id=='out')return api('logout',{}).catch(()=>{}).then(()=>{made=null;rev='';return load()});
  if(d.ud){if(b.textContent!='Точно закрыть?')return b.textContent='Точно закрыть?';return api('user-del',{login:d.ud}).then(()=>{made=null;rev='';return load()}).catch(x=>$('ue').textContent=why(x))}
  if(d.e){const r=DEL.find(r=>r.i==d.e);if(r)put(d.e,{del:[true,false]},{del:false}).catch(x=>$('ac').textContent=why(x));else open(d.e)}
- else if(d.p){pj=+d.p;for(const k in PK)$('p-'+k).value=P[pj][k]||'';$('pe').textContent='';$('pd').showModal()}else if(d.to)$(d.to).scrollIntoView();
+ else if(d.p){pj=+d.p;for(const k in PK)$('p-'+k).value=P[pj][k]||'';$('pe').textContent='';pop($('pd'))}else if(d.to)jump($(d.to));
  else if(d.pre){if(d.pre=='own')[U.a,U.b]=period();U.pre=d.pre;fillRep();save();if(d.pre=='own')$('r-a').focus()}else if(b.id=='add')open('');else xls()});
 const inp=e=>{const t=e.target,k=t.dataset?.u;if(k){if(k=='C'){if(!t.value)return;U.C=t.value;refresh()}else{U[k]=t.value;fillAdm()}save()}else if((t.id=='r-a'||t.id=='r-b')&&t.value){const[a,b]=period();U.a=a;U.b=b;U[t.id.slice(2)]=t.value;U.pre='own';fillRep();save()}};
 $('app').addEventListener('input',inp);
@@ -189,6 +203,6 @@ async function load(){const net=s=>{$('net').textContent=s};let j;
  try{j=await api('data');if(j.app!='seti')throw{code:'none'}}catch(x){if(x.code=='none'&&!S){noServer=true;net('Внешняя инфраструктура ТЭЦ в городе Оскемен. Данные по таблице от 28.12.2026.');if(page=='admin')location.hash='home';return}net('Нет связи с сервером. Показаны последние загруженные данные.');return}
  S=1;$('na').hidden=false;const k=JSON.stringify(j);net('Внешняя инфраструктура ТЭЦ в городе Оскемен.'+(j.login?' Вы вошли как '+j.login+'.':''));if(k==rev)return;rev=k;
  E=j.docs;FL=j.files||{};used=j.used||0;room=j.room||1;me=j.login;main=j.main;users=j.users;edit=!!me;build();refresh()}
-const start=()=>{build();route()};
+const start=()=>{if(history.state?.dlg)history.replaceState(null,'');build();route()};
 addEventListener('hashchange',route);start();load();setInterval(()=>{if(S&&!document.hidden&&!$('dlg').open&&!$('pd').open&&!$('rd').open)load()},60000);
 }
