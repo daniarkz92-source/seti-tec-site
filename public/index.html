@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a2ba6">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
 <title>Внешние инженерные сети ТЭЦ в Оскемене</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0f1c);--ink:light-dark(#10131c,#eef1fb);--mute:light-dark(#525a6d,#a9b2cb);--rule:light-dark(#d5dbea,#2a3352);--zone:light-dark(#eef2ff,#141b33);--hero:light-dark(#1240e0,#0e2fa8);--deep:light-dark(#0a2ba6,#08206f);--act:light-dark(#1240e0,#9db4ff);--on:light-dark(#fff,#0b0f1c);--red:light-dark(#c4161c,#ff8a85);--redbg:light-dark(#fdeaea,#3a1420);--g:max(16px,calc((100vw - 1240px)/2),4vw)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#2b2c3e;--mute:#6a6b7c;--rule:#dcdde3;--zone:#f3f3f1;--hero:#2e2f42;--deep:#fff;--act:#2e2f42;--on:#fff;--red:#c8321e;--redbg:#fdeaea;--g:max(16px,calc((100vw - 1240px)/2),4vw)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Golos Text',Arial,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1}h1,h2,.big{font-family:'Sofia Sans Condensed','Arial Narrow',Arial,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
@@ -14,9 +13,6 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-si
 .sub{color:var(--mute);margin-top:8px}.hero .sub{color:#dfe7ff}
 nav{background:var(--deep);color:#fff;display:flex;gap:4px 22px;flex-wrap:wrap;padding:4px var(--g)}nav a{color:#fff;text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}nav a:hover,nav a[aria-current]{text-decoration:underline;text-underline-offset:5px}nav a:last-child{margin-left:auto}
 button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--act);outline-offset:2px}.hero :focus-visible,nav :focus-visible{outline-color:#fff}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;padding-bottom:0}.top>div{padding-bottom:36px}.top svg{display:block;width:100%;height:auto;overflow:visible}
-.logo{background:#fff;padding:18px var(--g)}.logo img{display:block;margin:auto;width:min(340px,76vw);height:auto}
-.sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;background:var(--deep);color:#fff;padding:26px var(--g)}.sv h2 a{color:inherit;text-decoration:none}.sv h2 a:hover{text-decoration:underline}.sv .kpi{margin-top:16px;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 10px}.sv :focus-visible{outline-color:#fff}
 .num{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:inherit;cursor:pointer;display:block;min-height:44px}.num .un,.v .num{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.num:hover .big,.v .num:hover{text-decoration:underline}.v .num{display:inline-block;min-height:0;padding:4px 0 4px 12px}.xl td.v{vertical-align:middle}.kpi .num:hover .big{text-decoration-thickness:3px}
 .pic{width:52px;height:52px;flex:none;fill:none;stroke:light-dark(#17365d,#c9d5f7);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.fl{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding:4px 0}.fl a,.doc{color:var(--act);overflow-wrap:anywhere}.sv p{color:#dfe7ff;margin-top:4px}
 .kpi{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:14px}.kpi .big{display:block;font-size:40px}.kpi span:last-child{font-size:15px}
@@ -38,8 +34,7 @@ footer{background:var(--deep);color:#dfe7ff;padding:20px var(--g);font-size:15px
 /* ===== Смартфон ===== */
 @media(max-width:760px){
 nav{position:sticky;top:0;z-index:5;flex-wrap:nowrap;justify-content:space-between;gap:0;padding-block:0}nav a{min-height:48px;font-size:15px;padding:0 4px}nav a:last-child{margin-left:0}nav span{display:none}
-.sec,#rep{scroll-margin-top:60px}.logo{padding-block:14px}.logo img{width:min(240px,60vw)}
-.top,.sv,.cols{grid-template-columns:minmax(0,1fr);gap:10px}.cols{gap:36px}.cols .ch.hd{flex-wrap:nowrap;align-items:center}.sv{gap:28px}.sv h2 a{display:flex;align-items:center;min-height:44px}.top>div{padding-bottom:8px}
+.sec,#rep{scroll-margin-top:60px}.top,.sv,.cols{grid-template-columns:minmax(0,1fr);gap:10px}.cols{gap:36px}.cols .ch.hd{flex-wrap:nowrap;align-items:center}.sv{gap:28px}.sv h2 a{display:flex;align-items:center;min-height:44px}.top>div{padding-bottom:8px}
 .kpi,.sv .kpi{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi .big{font-size:32px}.kpi span:last-child{font-size:14px}
 .pr{grid-template-columns:minmax(0,1fr);gap:8px}.pr>small br{display:none}.pr>small strong{margin-left:6px}.pic{width:44px;height:44px}
 .ctl label{flex:1 1 140px}.ctl select,.ctl input{width:100%}.ctl .go{flex:1 1 100%;justify-content:center;min-height:48px}
@@ -58,8 +53,26 @@ summary{display:flex;align-items:center;gap:8px}summary::before{content:'';width
 body:has(dialog[open]){overflow:hidden}dialog,#ld{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;padding:16px}dialog h2:focus{outline:0}#ld .hd{position:sticky;top:-16px;background:var(--bg);margin:-16px -16px 0;padding:12px 16px;z-index:1;flex-wrap:nowrap;align-items:center}
 dialog form .act{position:sticky;bottom:-16px;background:var(--bg);margin:0 -16px;padding:10px 16px;border-top:1px solid var(--rule);flex-wrap:nowrap;gap:8px}dialog form .act .btn{justify-content:center;padding-inline:10px;flex:1 1 auto;margin:0!important;font-size:15px}dialog :is(label[for=e-d],label[for=e-st],label[for=r-d]){grid-column:1/-1}
 }
+
+/* ===== Оформление «Строгий»: графит и жёлтый из логотипа ===== */
+body,h1,h2,.big{font-family:'Golos Text',Arial,sans-serif}h1,h2,.big{font-weight:700;letter-spacing:-.02em;line-height:1.1}h1{font-size:clamp(30px,4vw,46px)}h2{font-size:clamp(22px,2.2vw,28px)}
+nav{color:var(--ink);align-items:center;border-bottom:3px solid #f0a02f;gap:4px 30px;padding-block:12px}nav a{color:var(--ink)}nav .lk{margin-right:auto;padding:0}nav .lk img{height:76px;width:auto;display:block}nav a:last-child{margin-left:0;border:1px solid var(--ink);padding:0 18px;border-radius:4px}nav a[aria-current]{text-decoration-color:#f0a02f;text-decoration-thickness:3px}
+.ah{background:#2e2f42;color:#fff;display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}.ah .sub{color:#c9cad6;font-size:18px;margin-top:16px}.huge{font-size:84px;font-weight:700;line-height:1;letter-spacing:-.04em}.huge em{font-style:normal;font-size:32px;font-weight:500;letter-spacing:0;color:#c9cad6}.ap p{color:#c9cad6;margin:4px 0 16px}
+.sb{display:flex;gap:2px;height:14px;overflow:hidden;border-radius:3px;background:none}.sb i,.lg i{display:block}.s-d{background:#f0a02f}.s-o{background:#c8321e}.s-w{background:#8d8ea3}.s-p{background:#dcdde3}.ah .s-o{background:#ff6a4d}.ah .s-w{background:#9b9cb4}.ah .s-p{background:#50516a}
+.lg{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:10px}.lg .num{display:flex;align-items:center;gap:7px;font-size:15px}.lg i{width:12px;height:12px;border-radius:2px}
+.am{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:56px}.am .hd{justify-content:space-between;margin-bottom:14px}
+.ar{display:grid;grid-template-columns:44px minmax(0,1.5fr) minmax(0,1.3fr) 76px 112px;gap:18px;align-items:center;padding:13px 0;border-top:1px solid var(--rule);color:inherit;text-decoration:none}.ar b{font-size:18px;font-weight:600;line-height:1.25}.ar b small{display:block;font-weight:400}.ar .pic{width:44px;height:44px;stroke:#2e2f42}.fr{color:var(--mute);text-align:right}.fr strong{font-size:24px;color:var(--ink)}.ov{color:var(--red);font-weight:600;font-size:15px}
+aside{background:var(--zone);padding:26px;align-self:start}.lt{display:flex;gap:14px;justify-content:space-between;padding:11px 0;border-bottom:1px solid #d5d5d2;color:inherit;text-decoration:none;line-height:1.35;margin-top:4px}.lt small{display:block}.lt b{flex:none;color:var(--red);white-space:nowrap}.num.all{font-weight:600;text-decoration:underline;text-underline-offset:4px}.ld{margin-top:18px;border-top:3px solid #f0a02f;padding-top:14px}.ld a{color:inherit}
+.xl th{background:#2e2f42}.xl .b td{background:#f3f3f1;color:var(--ink)}.tb th{border-color:#2e2f42}.tag.w{background:#2e2f42}.tag{background:#ececef}.dot{border-color:#2e2f42}.go{background:#f0a02f;color:#22222f}.btn[aria-pressed=true]{background:#2e2f42;color:#fff}footer{background:#2e2f42}
+@media(max-width:760px){nav{top:-76px;padding-block:8px 0;flex-wrap:wrap;justify-content:space-between;gap:0 8px}nav .lk{flex:1 0 100%;margin:0}nav .lk img{height:64px;margin:auto}nav a:last-child{border:0;padding:0 4px}.ah,.am{grid-template-columns:minmax(0,1fr);gap:26px}.huge{font-size:64px}.ar{grid-template-columns:36px minmax(0,1fr) auto;gap:8px 12px}.ar .pic{width:36px;height:36px}.ar .sb{grid-column:1/-1;order:5}.ov{order:6;grid-column:1/-1}.ov:empty{display:none}.lg .num{flex:1 0 40%}}
+nav :focus-visible{outline-color:var(--ink)}
+.go:hover{color:#22222f}.ld a{display:inline-flex;align-items:center;min-height:44px}.ed{flex:none}
+@media(max-width:760px){.xl.sm .b td{background:none}}
+@media(min-width:761px) and (max-width:1000px){nav{gap:4px 16px}nav .lk img{height:60px}nav a{font-size:15px}.am{grid-template-columns:minmax(0,1fr);gap:32px}.ah{gap:32px}}
+@media(max-width:350px){nav a{font-size:14px;padding:0 1px}}
+.ah :focus-visible{outline-color:#fff}
 </style></head><body>
-<nav aria-label="Разделы"><a href="#home">Главная</a><a href="#summary">Сводная<span>&nbsp;информация</span></a><a href="#land">Земельные<span>&nbsp;вопросы</span></a><a href="#admin" id="na" hidden>Вход</a></nav>
+<nav aria-label="Разделы"><a class="lk" href="#home"><img src="logo.svg" width="126" height="76" alt="ТОО ПромЦветПроект, на главную"></a><a href="#home">Главная</a><a href="#summary">Сводная<span>&nbsp;информация</span></a><a href="#land">Земельные<span>&nbsp;вопросы</span></a><a href="#admin" id="na" hidden>Вход</a></nav>
 <main id="app"></main>
 <footer id="net" role="status">Загружаю общие данные…</footer>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><form id="fm"><label class="w" for="e-t">Наименование задачи<textarea id="e-t" rows="2" maxlength="400" required></textarea></label><label for="e-d">Проект<select id="e-d"></select></label><label for="e-g">Раздел<select id="e-g"><option value="i">ИРД</option><option value="p">ПРОЕКТИРОВАНИЕ</option></select></label><label for="e-n">№ ГПР<input id="e-n" maxlength="20"></label><label for="e-st">Статус<select id="e-st"><option>В плане</option><option>В работе</option><option>Риск</option><option>Выполнено</option></select></label><label for="e-s">Начало<input type="date" id="e-s"></label><label for="e-e">Окончание<input type="date" id="e-e"></label><label for="e-a">Дата выполнения (факт)<input type="date" id="e-a"></label><label for="e-o">Ответственный (по ГПР)<input id="e-o" maxlength="120"></label><label class="w" for="e-p">Ответственное лицо (ФИО, должность)<input id="e-p" maxlength="160"></label><label class="w" for="e-k">Подтверждение или примечание<textarea id="e-k" rows="3" maxlength="1500"></textarea></label><div class="w"><h3>Подтверждающие документы (PDF)</h3><div id="fb" style="margin-top:8px"></div><label for="e-f" style="margin-top:8px">Прикрепить PDF, до 25 МБ каждый<input type="file" id="e-f" accept=".pdf,application/pdf" multiple></label><small id="fs" role="status"></small></div><p class="w late" id="er" role="alert"></p><div class="w act"><button class="btn go" id="sv">Сохранить</button><button class="btn" type="button" id="cn">Отмена</button><button class="btn" type="button" id="dl" style="margin-left:auto">Удалить задачу</button></div></form><div id="hs" style="margin-top:20px"></div></dialog>

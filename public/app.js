@@ -1,13 +1,4 @@
 {
-const SVG=`<svg viewBox="0 0 600 300" role="img" aria-label="Схема станции, к которой подходят цветные линии сетей">
-<defs><linearGradient id="g1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a9bdf7"/></linearGradient><linearGradient id="g2"><stop stop-color="#e4ebff"/><stop offset="1" stop-color="#86a0ef"/></linearGradient></defs>
-<path d="M330 60c30-34 66-8 92-26s70-20 98-4 60-8 80-14v44c-40 14-70 0-104 12s-60 2-88 8-50-10-78-20z" fill="#3a63f0"/>
-<path d="M352 226V56h18l5 170zM398 226V34h18l5 192z" fill="url(#g2)"/><path d="M352 74h18.500l.5 14h-19zM398 54h18.500l.5 14h-19zM398 84h19.500l.5 14h-20z" fill="#d8232a"/>
-<path d="M440 226c14-46 16-76 8-124h70c-8 48-6 78 8 124z" fill="url(#g1)"/><path d="M512 226c12-40 14-62 7-102h62c-7 40-5 62 7 102z" fill="url(#g2)"/><ellipse cx="483" cy="102" rx="35" ry="6" fill="#5f7fe8"/><ellipse cx="550" cy="124" rx="31" ry="5" fill="#5f7fe8"/>
-<path d="M276 226v-74h54v-26h60v100z" fill="#fff"/><path d="M390 126l26 14v86h-26z" fill="#a9bdf7"/><path d="M288 168h30v10h-30zM288 188h30v10h-30zM342 142h36v10h-36zM342 164h36v10h-36zM342 186h36v10h-36z" fill="#1240e0"/>
-<g fill="none" stroke="#fff" stroke-width="3"><path d="M96 226l16-150 16 150M100 188l24-24M124 188l-24-24M78 100h68M84 122h56M112 76v-12M196 226l11-104 11 104M182 140h50M187 156h40"/><path d="M0 92q44 26 78 8M146 100q28 40 36 40M232 140q40 30 98 0M0 116q46 22 84 6M140 122q26 36 47 34" stroke-width="1.500"/></g>
-<path d="M0 226h2000v74H0z" fill="#0a2ba6"/>
-<g fill="none" stroke-width="6" id="pp"></g></svg>`;
 /* Проекты: название по умолчанию, цвет линии, адрес страницы */
 const P0=[['Временное электроснабжение','#e0a100','temp-power'],['Сети связи','#8a50d6','telecom'],['Автомобильная дорога','#77808f','road'],['Железнодорожные пути','#a35b33','railway'],['ВЛ 110/220 кВ','#e0353b','power-lines'],['Тепловые сети','#f0701f','heat'],['Водозабор','#1496dc','water']];
 const GN={i:'ИРД',p:'ПРОЕКТИРОВАНИЕ'};
@@ -50,9 +41,15 @@ const sel=(id,lab,a,v)=>`<label for="${id}">${lab}<select id="${id}" data-u="${i
 const STS=['В плане','В работе','Риск','Выполнено'].map(x=>[x,x]);
 
 /* ===== Главная ===== */
-const home=()=>`<div class="logo"><img src="logo.svg" width="2170" height="1310" alt="ТОО ПромЦветПроект: проектирование, строительство, инжиниринг"></div><section class="band hero top"><div><h1>Внешние инженерные сети ТЭЦ в Оскемене</h1><p class="sub" style="margin-top:14px">Семь проектов: исходно-разрешительная документация, проектирование и сроки исполнения.</p></div>${SVG}</section>
-<section class="sv"><div><h2><a href="#summary">Сводная информация</a></h2><p>Общая таблица задач и отчёт по всем проектам</p>${kpi('all')}</div><div><h2><a href="#land">Земельные вопросы</a></h2><p>Госакты и сервитуты по всем проектам</p>${kpi('land','участков')}</div></section>
-<section class="band"><h2>Проекты</h2><div style="margin-top:20px">${P.map((p,i)=>{const w=R.filter(r=>r.d==i),d=n(w,done),l=n(w,r=>late(r)),f=fin(i),m=w.length||1;return`<a class="pr" href="#${p.h}" style="--c:${p.c}"><b><svg class="pic" viewBox="0 0 48 48" aria-hidden="true">${IC[i]}</svg>${X(p.name)}</b><div><div class="bar"><i style="width:${d/m*100}%"></i><i style="width:${l/m*100}%"></i></div><small>${Z(w.length)}, выполнено ${d}${l?`, <span class="late">просрочено ${l}</span>`:''}</small></div><small>${f[0]}<br><strong style="color:var(--ink);font-size:16px">${F(f[1])||'не задано'}</strong></small></a>`}).join('')}</div></section>`;
+/* ST: сколько задач в каждом состоянии; sb: полоса состояний; lates: самые просроченные */
+const ST=k=>{const w=pack(k);return{all:w.length,...Object.fromEntries('dowp'.split('').map(s=>[s,w.filter(r=>state(r)==s).length]))}};
+const pc=(a,b)=>b?a/b*100:0,ic=i=>`<svg class="pic" viewBox="0 0 48 48" aria-hidden="true">${IC[i]}</svg>`;
+const sb=(q)=>`<div class="sb">${'dowp'.split('').map(s=>`<i class="s-${s}" style="width:${pc(q[s],q.all)}%"></i>`).join('')}</div>`;
+const lates=m=>R.filter(r=>late(r)).sort((a,b)=>a.e<b.e?-1:1).slice(0,m).map(r=>`<a class="lt" href="#${P[r.d].h}"><span>${X(r.t)}<small>${X(P[r.d].name)}, срок ${F(r.e)}</small></span><b>${pl(dev(r,U.C),'день','дня','дней')}</b></a>`).join('');
+const landline=()=>{const q=ST('land'),e=LAND.filter(r=>!done(r)&&r.e).map(r=>r.e).sort()[0];return`${pl(q.all,'участок','участка','участков')}, выполнено ${q.d}${q.o?`, просрочено ${q.o}`:''}${e?`. Ближайший срок ${F(e)}`:''}`};
+const home=()=>{const q=ST('all');return`<section class="band ah"><div><h1>Внешние инженерные сети ТЭЦ в Оскемене</h1><p class="sub">Состояние на ${F(U.C)}, семь проектов</p></div><div class="ap"><span class="huge">${q.d}<em> из ${q.all}</em></span><p>задач выполнено</p>${sb(q)}<div class="lg">${[['d','выполнено'],['o','просрочено'],['w','в работе'],['p','в графике']].map(([s,t])=>`<button class="num" data-k="all" data-s="${s}"><i class="s-${s}"></i><b>${q[s]}</b> ${t}</button>`).join('')}</div></div></section>
+<section class="band am"><div><div class="hd"><h2>Проекты</h2><a class="btn" href="#summary">Сводная таблица и отчёт</a></div>${P.map((p,i)=>{const q=ST(i);return`<a class="ar" href="#${p.h}">${ic(i)}<b>${X(p.name)}<small>до ${F(p.e)}</small></b>${sb(q)}<span class="fr"><strong>${q.d}</strong> / ${q.all}</span><span class="ov">${q.o?`просрочено ${q.o}`:''}</span></a>`}).join('')}</div>
+<aside><h2>Требует внимания</h2>${q.o?`${lates(5)}<button class="num all" data-k="all" data-s="o">Все просроченные: ${q.o}</button>`:'<p class="sub">Просроченных задач нет.</p>'}<div class="ld"><h3><a href="#land">Земельные вопросы</a></h3><p>${landline()}</p></div></aside></section>`};
 
 /* ===== Сводная ===== */
 const summary=()=>`<section class="band hero"><h1>Сводная информация</h1><p class="sub">Дорожная карта проектирования внешней инфраструктуры ТЭЦ в городе Оскемен, сводная по ГПР.</p><div style="margin-top:24px">${kpi('all')}</div></section>
@@ -141,8 +138,7 @@ function fillAdm(){if(!$('at'))return;const q=U.aq.trim().toLowerCase(),w=(U.as=
 /* ===== Показ страниц ===== */
 const HS=['home','summary','land','admin',...P0.map(p=>p[2])];
 function view(){const i=pi();$('app').innerHTML=page=='home'?home():page=='summary'?summary():page=='land'?land():page=='admin'?admin():project(i);
- if($('pp'))$('pp').innerHTML=P.map((d,i)=>`<path stroke="${d.c}" d="M0 ${241+i*8.5}H${300+i*38}V222"/>`).join('');
- document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));fill()}
+ document.querySelectorAll('nav a:not(.lk)').forEach(a=>a.hash=='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));fill()}
 const fill=()=>{fillRep();fillAdm()};
 const refresh=()=>{const id=document.activeElement?.id,p=document.activeElement?.selectionStart,op=[...document.querySelectorAll('details')].map(d=>d.open);view();document.querySelectorAll('details').forEach((d,k)=>{if(op[k]!=null)d.open=op[k]});if(id&&$(id)&&!$('dlg').open){$(id).focus({preventScroll:true});try{if(p!=null)$(id).setSelectionRange(p,p)}catch{}}};
 function route(){const h=location.hash.slice(1);page=HS.includes(h)&&!(noServer&&h=='admin')?h:'home';view();scrollTo(0,0);save()}
