@@ -4,6 +4,8 @@ import { DurableObject } from "cloudflare:workers";
 
 const TASK = { t: 400, n: 20, st: 20, g: 1, o: 120, p: 160, k: 1500, s: 10, e: 10, a: 10 };
 const PROJ = { name: 120, w: 200, o: 160, s: 10, e: 10 };
+// Запись в отчёт Word: проект d, графа c, текст t, дата s.
+const ENTRY = { c: 2, t: 600, s: 10 };
 const PRIVATE = ["p", "k"];
 const DAY = 864e5, SESSION = DAY / 2;
 // PDF лежат частями в отдельных хранилищах: на бесплатном тарифе одно хранилище вмещает 1 ГБ, весь аккаунт 5 ГБ.
@@ -18,14 +20,15 @@ const same = async (a, b) => { const [x, y] = await Promise.all([sha("cmp:" + a)
 const cookie = (v, age) => `sid=${v}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${age}`;
 
 function clean(id, v) {
-  const spec = id[0] === "p" ? PROJ : TASK, o = {};
+  const spec = id[0] === "p" ? PROJ : id[0] === "r" ? ENTRY : TASK, o = {};
   if (!v || typeof v !== "object" || Array.isArray(v)) return null;
   for (const [k, x] of Object.entries(v)) {
-    if (k === "d" && spec === TASK) { if (!Number.isInteger(x) || x < 0 || x > 6) return null; }
-    else if (k === "del" && spec === TASK) { if (typeof x !== "boolean") return null; }
+    if (k === "d" && spec !== PROJ) { if (!Number.isInteger(x) || x < 0 || x > 6) return null; }
+    else if (k === "del" && spec !== PROJ) { if (typeof x !== "boolean") return null; }
     else {
       if (!Object.hasOwn(spec, k) || typeof x !== "string" || x.length > spec[k]) return null;
       if ("sea".includes(k) && x && !/^\d{4}-\d\d-\d\d$/.test(x)) return null;
+      if (k === "c" && !["pl", "fa", "nx"].includes(x)) return null;
       if (k === "g" && !["i", "p"].includes(x)) return null;
       if (k === "st" && !["В плане", "В работе", "Риск", "Выполнено"].includes(x)) return null;
       if ((k === "t" || k === "name") && !x.trim()) return null;
@@ -175,14 +178,14 @@ export class Store extends DurableObject {
     }
     if (path === "save") {
       const id = String(b.id ?? "");
-      if (!/^(t\d-\d{1,3}|n[a-z0-9]{6,24}|p[0-6])$/.test(id)) return json({ error: "bad" }, 400);
+      if (!/^(t\d-\d{1,3}|[nr][a-z0-9]{6,24}|p[0-6])$/.test(id)) return json({ error: "bad" }, 400);
       const v = clean(id, b.v), was = clean(id, Object.fromEntries(Object.entries(b.was || {}).filter(([, x]) => x !== ""))) || {};
       if (!v || !Object.keys(v).length) return json({ error: "bad" }, 400);
       const row = this.one("SELECT data FROM docs WHERE id=?", id), d = row ? JSON.parse(row.data) : { v: {}, h: [] };
-      if (!row && id[0] === "n" && !v.t) return json({ error: "bad" }, 400);
+      if (!row && "nr".includes(id[0]) && (!v.t || (id[0] === "r" && (!v.c || !v.s)))) return json({ error: "bad" }, 400);
       if (!row && this.one("SELECT COUNT(*) c FROM docs").c >= 5000) return json({ error: "full" }, 507);
       const h = { by: w.login, at: Date.now() };
-      if (!row && id[0] === "n") h.new = true;
+      if (!row && "nr".includes(id[0])) h.new = true;
       else h.f = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, [d.v[k] ?? was[k] ?? (k === "del" ? false : ""), x]]));
       if (id[0] === "p") h.pr = 1;
       d.v = { ...d.v, ...v }; d.h = [...d.h, h].slice(-50);
